@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>趁手工具 — 给开发者的在线工具，打开即用</title>
+    <meta name="description" content="趁手工具是一个纯前端的开发者在线工具箱：JSON 格式化、Base64、哈希、时间戳、正则测试、JSONC 转换与结构化 Diff 等 32 个工具，全部在浏览器本地运行，数据不上传。" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F2F3EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a flash.
+      (function () {
+        var t = null, k = 'dt:theme';
+        try { t = localStorage.getItem(k); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+      // Mirror the language preference onto <html lang> before the app boots (the app refines it).
+      (function () {
+        var l = null;
+        try { l = localStorage.getItem('hb:lang') || localStorage.getItem('dt:lang'); } catch (e) {}
+        if (l && l !== 'auto') { document.documentElement.lang = l; return; }
+        var pref = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+        l = String(pref).toLowerCase();
+        document.documentElement.lang = l.indexOf('zh') === 0 ? (/hant|tw|hk|mo/.test(l) ? 'zh-TW' : 'zh-CN') : l.split('-')[0];
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-B9mtkqgw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvldBg3g.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Handy Tools</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // Legacy link: tool.html?id=json-format → index.html#/tool/json-format
+      // The page language follows the browser for the brief moment before the app takes over.
+      (function () {
+        var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'zh-CN';
+        document.documentElement.lang = /^zh/i.test(l) ? (/hant|tw|hk|mo/i.test(l) ? 'zh-TW' : 'zh-CN') : l.split('-')[0];
+        var id = new URLSearchParams(location.search).get('id');
+        location.replace(id ? './index.html#/tool/' + encodeURIComponent(id) : './index.html');
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=./index.html" /></noscript>
+  </head>
+  <body>
+    <a href="./index.html">Open Handy Tools</a>
+  </body>
+</html>
